@@ -10,6 +10,7 @@ rating_matrix <- function(x) {
     x <- as.matrix(x); rownames(x) <- ids
   }
   if (!is.matrix(x)) stop("Ratings must be a matrix or data frame of items by panelists.", call. = FALSE)
+  if (!nrow(x) || !ncol(x)) stop("Ratings need at least one item and one panelist.", call. = FALSE)
   storage.mode(x) <- "double"
   if (is.null(rownames(x))) rownames(x) <- paste0("item", seq_len(nrow(x)))
   if (is.null(colnames(x))) colnames(x) <- paste0("panelist", seq_len(ncol(x)))

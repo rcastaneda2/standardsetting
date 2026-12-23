@@ -35,3 +35,27 @@
 
 #' @rdname angoff3
 "exam_scores"
+
+#' Yes/no Angoff and Hofstee judgments for the 2022 Korean medical licensing test
+#'
+#' Real judgments by 14 panelists on the 320 items of the 86th Korean Medical
+#' Licensing Examination, over five rounds. Panelists are coded P01 to P14.
+#'
+#' @format `kmle_yesno` is a list of five 320 by 14 matrices of 0 and 1, one per
+#'   round. `kmle_hofstee` has each panelist's lowest and highest acceptable cut
+#'   (percent of items) and pass rate (percent), before the study (`_pre`) and
+#'   after round 2 (`_post`). `kmle_failure` has the cumulative percentage of
+#'   examinees scoring at or below each score (percent of items).
+#' @source Kim, D.-H., Kang, Y. J., & Park, H.-K. (2022). Possibility of
+#'   independent use of the yes/no Angoff and Hofstee methods for the standard
+#'   setting of the Korean Medical Licensing Examination written test: A
+#'   descriptive study. *Journal of Educational Evaluation for Health
+#'   Professions, 19*, 33. \doi{10.3352/jeehp.2022.19.33}. The article is open
+#'   access under the Creative Commons Attribution License.
+"kmle_yesno"
+
+#' @rdname kmle_yesno
+"kmle_hofstee"
+
+#' @rdname kmle_yesno
+"kmle_failure"

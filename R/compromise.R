@@ -13,7 +13,7 @@ clean_scores <- function(scores) {
   if (!is.numeric(scores) || !length(scores)) stop("`scores` must contain numbers.", call. = FALSE)
   scores
 }
-pct_below <- function(scores, k) vapply(k, function(z) 100 * mean(scores < z), 0)
+pct_below <- function(scores, k) vapply(unname(k), function(z) 100 * mean(scores < z), 0)
 
 # Delete-one-panelist jackknife.
 jackknife_vcov <- function(J, f) {

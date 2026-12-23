@@ -57,3 +57,12 @@ test_that("one panelist gives a cut without an SE", {
   x <- angoff(cbind(A = c(.5, .6)))
   expect_equal(unname(coef(x)), 1.1); expect_true(is.na(x$cuts$se))
 })
+test_that("an empty table gives a clear error", {
+  expect_error(angoff(matrix(numeric(), 0, 3)), "at least one item")
+})
+test_that("five rounds of real ratings reproduce Kim, Kang and Park (2022), Table 3", {
+  x <- lapply(kmle_yesno, angoff, variant = "yesno")
+  expect_equal(round(unname(sapply(x, coef)), 2), c(217.43, 206.57, 200.43, 199.64, 198.71))
+  se <- sapply(x, function(z) z$cuts$se)
+  expect_lt(max(abs(se - c(4.45, 2.20, 1.22, 1.05, .91))), .011)
+})

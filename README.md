@@ -40,7 +40,8 @@ It does not cover Embedded Standard Setting (see the EmStanS package), or classi
 | Variance components | `lme4` |
 | Expected scores for polytomous items | `mirt` |
 | Beuk slope | Mills and Melican (1987) |
-| Hofstee line | Two published cuts from the 2022 Korean Medical Licensing Examination |
+| Yes/no Angoff cuts and SEs, five rounds of raw ratings | Kim, Kang and Park (2022), Table 3 |
+| Hofstee fail rates from raw panelist limits | Kim, Kang and Park (2022), two published results |
 | Standard errors and interval coverage | Known-truth simulation, `inst/validation/known_truth.R` |
 
-The first eight rows run as unit tests. The panelist consistency index follows van der Linden (1982) and is tested only on constructed cases, not on a published example.
+The first nine rows run as unit tests. The panelist consistency index follows van der Linden (1982) and is tested only on constructed cases, not on a published example.

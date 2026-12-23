@@ -22,6 +22,13 @@ th <- rnorm(N, 0.2, 1)
 score <- colSums(matrix(rbinom(I * N, 1, P(th)), I))
 lev <- c("Below", "Basic", "Proficient", "Advanced")
 exam_scores <- data.frame(score = score, level = lev[findInterval(th + rnorm(N, 0, 0.35), c(-0.8, 0.2, 1.2)) + 1])
-for (n in c("forward_ela3", "forward_ela3_booklet", "angoff3", "angoff3_items", "exam_scores")) {
+k <- read.csv("data-raw/kmle_ratings.csv")
+kmle_yesno <- lapply(split(k, k$round), function(z) {
+  m <- as.matrix(z[grep("^P[0-9]+$", names(z))]); rownames(m) <- z$item; storage.mode(m) <- "integer"; m
+})
+names(kmle_yesno) <- paste("Round", 1:5)
+kmle_failure <- read.csv("data-raw/kmle_failure.csv")
+kmle_hofstee <- read.csv("data-raw/kmle_hofstee.csv")
+for (n in c("kmle_yesno", "kmle_failure", "kmle_hofstee", "forward_ela3", "forward_ela3_booklet", "angoff3", "angoff3_items", "exam_scores")) {
   save(list = n, file = file.path("data", paste0(n, ".rda")), compress = "xz", version = 2)
 }

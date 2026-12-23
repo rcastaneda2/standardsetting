@@ -9,12 +9,16 @@ test_that("Hofstee handles several cuts and reports a missing crossing", {
   expect_equal(unname(coef(h)), c(25, 68), tolerance = 1e-3)
   expect_warning(z <- hofstee(u, 60, 90, 0, 20), "cross"); expect_true(is.na(coef(z)))
 })
-test_that("the Hofstee line reproduces the 2022 KMLE cuts (Yim & Shin, Table 4)", {
-  # published: cut 65.0% with 7.92% failing; 63.8% with 6.68%
-  mk <- function(cut, fail) { n <- 1e4; k <- round(n * fail / 100); c(rep(cut - 1e-6, k), rep(100, n - k)) }
-  a <- hofstee(mk(65.26, 7.92), 61.4, 70.4, 3.43, 11.3)
-  b <- hofstee(mk(63.73, 6.68), 60.6, 66.7, 3.43, 10.1)
-  expect_equal(floor(unname(coef(a)) * 3.2), 208); expect_equal(round(unname(coef(b)) * 3.2), 204)
+test_that("real panelist limits and scores reproduce the Hofstee fail rates of Kim, Kang and Park (2022)", {
+  f <- kmle_failure; s <- rep(f$score_pct, round(100 * diff(c(0, f$cum_fail_pct))))
+  h <- kmle_hofstee
+  fit <- function(w) hofstee(s, as.matrix(h[paste0("cut_min_", w)]), as.matrix(h[paste0("cut_max_", w)]),
+                             100 - as.matrix(h[paste0("pass_max_", w)]), 100 - as.matrix(h[paste0("pass_min_", w)]))
+  a <- fit("pre"); b <- fit("post")
+  expect_equal(round(c(a$details$observed_fail, b$details$observed_fail), 2), c(7.92, 6.68))
+  # published as the highest failing score: 208 and 204 of 320
+  expect_equal(ceiling(c(coef(a), coef(b)) * 3.2) - 1, c(208, 204), ignore_attr = TRUE)
+  expect_true(a$cuts$se > 0)
 })
 test_that("the Beuk line matches Mills and Melican (1987), test 1", {
   # At 20 of 34 correct the published gap between line and curve is 2 points
