@@ -1,0 +1,66 @@
+---
+title: "One panel, one or several cut scores"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{One panel, one or several cut scores}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4)
+library(standardsetting)
+```
+
+## One cut
+
+Ratings are a table of items by panelists. Each value is the chance that a borderline test taker answers correctly.
+
+```{r}
+angoff3$proficient[1:4, 1:5]
+angoff(angoff3$proficient)
+```
+
+## Several cuts
+
+Pass a named list with one table per cut, from lowest to highest.
+
+```{r}
+x <- angoff(angoff3)
+x
+plot(x)
+```
+
+The same people set all three cuts, so the cuts are correlated. `cut_gaps()` uses that correlation for the precision of the distance between them.
+
+```{r}
+cut_gaps(x)
+```
+
+`order_check()` finds judgments in the wrong order. These are items to take back to the panel.
+
+```{r}
+o <- order_check(x)
+nrow(o$panel)
+head(o$items)
+```
+
+## Bookmark with discussion tables
+
+These are real placements from the 2024 Wisconsin Forward Exam. Panelists at a table discuss their choices, so the table is the independent unit.
+
+```{r}
+r3 <- forward_ela3[forward_ela3$round == 3, ]
+bookmark(r3[4:6], forward_ela3_booklet)
+bookmark(r3[4:6], forward_ela3_booklet, table = r3$table)
+```
+
+## What the cuts mean for examinees
+
+```{r}
+impact(x, exam_scores$score, rounding = "up")
+groups <- contrasting_groups(exam_scores$score, exam_scores$level,
+                             c("Below", "Basic", "Proficient", "Advanced"))
+groups$levels
+compare_cuts(Angoff = x, "Contrasting groups" = groups, scores = exam_scores$score, rounding = "up")
+```

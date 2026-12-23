@@ -1,0 +1,6 @@
+^data-raw$
+^inst/validation/results$
+^paper$
+^LICENSE\.md$
+^\.github$
+^README\.Rmd$
