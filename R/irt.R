@@ -58,8 +58,8 @@ p_at_least <- function(theta, it) {
   m <- length(it$b)
   if (it$model == "GPCM" && m > 1) {
     z <- vapply(seq_len(m), function(k) it$a * (k * theta - sum(it$b[1:k])), numeric(length(theta)))
-    z <- cbind(0, matrix(z, ncol = m))
-    z <- exp(z - apply(z, 1, max))
+    z <- cbind(rep(0, length(theta)), matrix(z, ncol = m))
+    z <- exp(z - do.call(pmax, lapply(seq_len(m + 1), function(k) z[, k])))
     p <- z / rowSums(z)
     out <- vapply(seq_len(m), function(k) rowSums(p[, (k + 1):(m + 1), drop = FALSE]), numeric(length(theta)))
   } else {

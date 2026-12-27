@@ -22,9 +22,10 @@ plot.cutscores <- function(x, type = c("panelists", "scores"), scores = NULL, ..
     need_panel(x)
     J <- nrow(x$panelist); o <- order(rowMeans(x$panelist))
     old <- graphics::par(mar = c(4.2, 7, 2.6, 1)); on.exit(graphics::par(old))
-    args <- utils_modify(list(xlab = paste("Cut score,", x$scale, "scale"), ylab = "", main = ""), list(...))
     rng <- range(x$panelist, x$cuts$lower, x$cuts$upper, na.rm = TRUE)
-    do.call(graphics::plot, c(list(x = NA, xlim = rng, ylim = c(0.5, J + 0.5), yaxt = "n"), args))
+    args <- utils_modify(list(x = NA, xlim = rng, ylim = c(0.5, J + 0.5), yaxt = "n", ylab = "", main = "",
+                              xlab = paste("Cut score,", x$scale, "scale")), list(...))
+    do.call(graphics::plot, args)
     graphics::axis(2, seq_len(J), rownames(x$panelist)[o], las = 1, cex.axis = 0.8)
     for (k in seq_len(K)) {
       e <- x$cuts[k, ]

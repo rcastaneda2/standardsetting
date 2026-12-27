@@ -6,7 +6,7 @@
 \alias{standardsetting-package}
 \title{standardsetting: Single and Multiple Cut Scores from Standard Setting Panels}
 \description{
-Turns the raw judgments of a standard setting panel into one or several ordered cut scores, with standard errors, panel diagnostics and impact data. Covers the modified, yes/no and extended Angoff methods, the Bookmark method for dichotomous and polytomous items, the compromise methods of Hofstee and Beuk, contrasting groups, borderline group and borderline regression. All cut scores set by one panel are analysed together, so the package reports the covariance between cuts, the precision of the distance between adjacent cuts, and judgments that reverse the intended order of the performance levels.
+Turns the raw judgments of a standard setting panel into one or several ordered cut scores, with standard errors, panel diagnostics and impact data. Covers the modified, yes/no and extended Angoff methods, the Bookmark method for dichotomous and polytomous items, the compromise methods of Hofstee and Beuk, contrasting groups, borderline group and borderline regression. All cut scores set by one panel are analysed together, so the package reports the covariance between cuts, the precision of the distance between adjacent cuts, and judgments that reverse the intended order of the performance levels. Methods are described in Cizek and Bunch (2007, ISBN:9781412916837), Beuk (1984) \doi{10.1111/j.1745-3984.1984.tb00226.x} and Brennan and Lockwood (1980) \doi{10.1177/014662168000400209}.
 }
 \seealso{
 Useful links:

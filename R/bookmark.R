@@ -56,6 +56,7 @@ bookmark <- function(pages, booklet, items = NULL,
   if (is.null(booklet$location) || is.unsorted(booklet$location)) {
     stop("`booklet` needs `page` and `location`, with locations that never decrease.", call. = FALSE)
   }
+  if (anyDuplicated(booklet$page)) stop("`booklet` lists a page more than once.", call. = FALSE)
   at <- function(p) {
     i <- match(p, booklet$page)
     if (anyNA(i)) stop("Not in the booklet: page ", paste(unique(p[is.na(i)]), collapse = ", "), call. = FALSE)

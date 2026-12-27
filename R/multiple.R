@@ -17,7 +17,7 @@ cut_gaps <- function(x) {
   v <- x$vcov; d <- diag(v); cv <- v[cbind(lo, hi)]
   gap <- x$cuts$estimate[hi] - x$cuts$estimate[lo]
   se <- sqrt(pmax(0, d[hi] + d[lo] - 2 * cv))
-  t <- stats::qt(1 - (1 - x$conf) / 2, x$df)
+  t <- t_crit(x$conf, x$df)
   data.frame(lower_cut = x$levels[lo], upper_cut = x$levels[hi], gap = gap, se = unname(se),
              lower = unname(gap - t * se), upper = unname(gap + t * se), r = unname(cv / sqrt(d[lo] * d[hi])))
 }

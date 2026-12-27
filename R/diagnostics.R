@@ -190,9 +190,14 @@ round_change <- function(rounds) {
 #' boot_cuts(angoff(angoff3), R = 200)
 #' @export
 boot_cuts <- function(x, R = 1000, unit = c("auto", "panelist", "table", "item", "both", "examinee"), conf = 0.95) {
-  check_cutscores(x); unit <- match.arg(unit)
+  check_cutscores(x); unit <- match.arg(unit); check_conf(conf)
+  if (!is.numeric(R) || length(R) != 1 || is.na(R) || R < 2) stop("`R` must be at least 2.", call. = FALSE)
   if (unit == "auto") {
     unit <- if (!is.null(x$table)) "table" else if (!is.null(x$panelist)) "panelist" else "examinee"
+  }
+  n_units <- switch(unit, panelist = , both = NROW(x$panelist), table = length(unique(x$table)), NA)
+  if (!is.na(n_units) && n_units == 1) {
+    stop("Resampling needs at least two ", if (unit == "table") "tables" else "panelists", ".", call. = FALSE)
   }
   ctr <- if (identical(x$center, "median")) stats::median else mean
   draw <- function(n) sample.int(n, n, replace = TRUE)

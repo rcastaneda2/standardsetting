@@ -5,3 +5,5 @@
 ^\.github$
 ^README\.Rmd$
 ^data-raw/download$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

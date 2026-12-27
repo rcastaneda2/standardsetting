@@ -1,0 +1,21 @@
+The package code and the synthetic data (angoff3, angoff3_items, exam_scores)
+are copyright Ruben Castaneda and released under the MIT license.
+
+The following data come from other sources.
+
+kmle_yesno, kmle_hofstee, kmle_failure
+  Adapted from the dataset published with Kim, D.-H., Kang, Y. J., and
+  Park, H.-K. (2022), Journal of Educational Evaluation for Health Professions,
+  19, 33, <https://doi.org/10.3352/jeehp.2022.19.33>, under the Creative Commons
+  Attribution License 4.0, <https://creativecommons.org/licenses/by/4.0/>.
+  Changes: panelist initials were replaced by codes P01 to P14 and the tables
+  were reshaped. The authors do not endorse this package.
+
+forward_ela3, forward_ela3_booklet
+  Values transcribed from Data Recognition Corporation (2024), Wisconsin Forward
+  Exam ELA and mathematics standard setting technical report, Appendix C,
+  Wisconsin Department of Public Instruction.
+
+tests/testthat/cizek_bunch_items.csv, tests/testthat/cizek_bunch_bookmarks.csv
+  Values transcribed from Cizek, G. J., and Bunch, M. B. (2007), Standard
+  setting, Tables 10-5 and 10-6, Sage. Used only to test the calculations.

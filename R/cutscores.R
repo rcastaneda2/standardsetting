@@ -50,6 +50,18 @@ panel_vcov <- function(panelist, center = "mean", table = NULL) {
   v
 }
 
+# Two-sided t critical value. NA when there are no degrees of freedom.
+t_crit <- function(conf, df) {
+  check_conf(conf)
+  if (is.finite(df) && df < 1) NA_real_ else stats::qt(1 - (1 - conf) / 2, df)
+}
+check_conf <- function(conf) {
+  if (!is.numeric(conf) || length(conf) != 1 || is.na(conf) || conf <= 0 || conf >= 1) {
+    stop("The confidence level must be one number between 0 and 1, such as 0.95.", call. = FALSE)
+  }
+  invisible(conf)
+}
+
 new_cutscores <- function(method, scale, estimate, se = NA_real_, df = Inf, levels = NULL,
                           panelist = NULL, vcov = NULL, sd = NA_real_, n = NA_integer_,
                           conf = 0.95, raw = NULL, ..., details = list()) {
@@ -59,7 +71,7 @@ new_cutscores <- function(method, scale, estimate, se = NA_real_, df = Inf, leve
     stop("`levels` needs one distinct label per cut.", call. = FALSE)
   }
   estimate <- unname(estimate)
-  t <- if (is.finite(df) && df < 1) NA_real_ else stats::qt(1 - (1 - conf) / 2, df)
+  t <- t_crit(conf, df)
   se <- rep_len(unname(se), K)
   cuts <- data.frame(cut = levels, estimate = estimate, se = se,
                      lower = estimate - t * se, upper = estimate + t * se,
@@ -110,8 +122,8 @@ vcov.cutscores <- function(object, ...) object$vcov
 #' @rdname cutscores
 #' @export
 confint.cutscores <- function(object, parm = object$levels, level = object$conf, ...) {
+  t <- t_crit(level, object$df)
   a <- (1 - level) / 2
-  t <- if (is.finite(object$df) && object$df < 1) NA_real_ else stats::qt(1 - a, object$df)
   e <- object$cuts
   m <- cbind(e$estimate - t * e$se, e$estimate + t * e$se)
   dimnames(m) <- list(e$cut, paste(format(100 * c(a, 1 - a), trim = TRUE, digits = 3), "%"))

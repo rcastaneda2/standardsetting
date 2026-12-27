@@ -1,6 +1,6 @@
 # standardsetting 0.1.0
 
-First version.
+First release.
 
 * Cut scores: `angoff()` (modified, yes/no, extended), `bookmark()`, `hofstee()`, `beuk()`, `contrasting_groups()`, `borderline_group()` and `borderline_regression()`. Each takes one cut or several.
 * Several cuts: `cut_gaps()`, `order_check()`, `order_cuts()` and `impact()`.
